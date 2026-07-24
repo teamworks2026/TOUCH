@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070713" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="CHẠM — bộ card game 200 lá dành cho cặp đôi, đội nhóm và hành trình khám phá bản thân."
+    />
+    <title>CHẠM — Hiểu nhau qua từng lá bài</title>
+    <script>
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("cham-layout-preference");
+        } catch {
+          saved = null;
+        }
+        const wideEnough = window.matchMedia("(min-width: 960px)").matches;
+        document.documentElement.dataset.layout =
+          saved === "mobile" || saved === "desktop" ? saved : wideEnough ? "desktop" : "mobile";
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=7-basic-card-toggle" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div id="app">
+      <header class="topbar">
+        <button class="brand" type="button" data-view-link="setup" aria-label="Về trang bắt đầu">
+          <span class="brand-mark">C</span>
+          <span>
+            <strong>CHẠM</strong>
+            <small>HIỂU NHAU QUA TỪNG LÁ BÀI</small>
+          </span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Điều hướng chính">
+          <button type="button" data-view-link="setup" class="nav-link active">
+            <span class="nav-icon" aria-hidden="true">✦</span>
+            <span>Chơi ngay</span>
+          </button>
+          <button type="button" data-view-link="library" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">▱</span>
+            <span>Bộ bài</span>
+            <small>200 lá</small>
+          </button>
+          <button type="button" data-view-link="rules" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">?</span>
+            <span>Luật chơi</span>
+          </button>
+        </nav>
+
+        <div class="top-tools">
+          <div class="display-switch" aria-label="Chọn giao diện">
+            <button type="button" data-layout-choice="mobile" aria-label="Dùng giao diện điện thoại" title="Giao diện Mobile">
+              <span class="device-icon phone-device-icon" aria-hidden="true"></span><b>Mobile</b>
+            </button>
+            <button type="button" data-layout-choice="desktop" aria-label="Dùng giao diện Windows" title="Giao diện Windows">
+              <span class="device-icon desktop-device-icon" aria-hidden="true"></span><b>Windows</b>
+            </button>
+          </div>
+          <button class="icon-button" id="fullscreenButton" type="button" aria-label="Bật toàn màn hình" title="Toàn màn hình">
+            <span aria-hidden="true">⛶</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view setup-view active" data-view="setup">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow"><span></span> CARD GAME KẾT NỐI</div>
+              <h1>Đôi khi, chỉ cần<br /><em>một câu hỏi đúng.</em></h1>
+              <p>
+                Một thiết bị làm quản trò. Mỗi lượt bốc một lá, cùng nói thật, hiểu nhau
+                và tạo nên những khoảnh khắc đáng nhớ.
+              </p>
+
+              <div class="deck-stats" aria-label="Thống kê bộ bài">
+                <div><strong>200</strong><span>lá bài</span></div>
+                <div class="story-stat"><strong>90</strong><span>Tâm sự</span></div>
+                <div class="bond-stat"><strong>90</strong><span>Hiểu nhau</span></div>
+                <div class="special-stat"><strong>20</strong><span>Đặc biệt</span></div>
+              </div>
+
+              <div class="card-art" aria-hidden="true">
+                <div class="art-card art-card-left">
+                  <span class="mini-pill">TÂM SỰ</span>
+                  <span class="art-symbol">“</span>
+                  <b>Một điều bạn<br />chưa từng nói?</b>
+                  <i>01</i>
+                </div>
+                <div class="art-card art-card-center">
+                  <span class="orbit orbit-one"></span>
+                  <span class="orbit orbit-two"></span>
+                  <span class="touch-symbol">✦</span>
+                  <strong>CHẠM</strong>
+                  <small>LET'S GET CLOSER</small>
+                </div>
+                <div class="art-card art-card-right">
+                  <span class="mini-pill">HIỂU NHAU</span>
+                  <span class="art-symbol">◎</span>
+                  <b>Bạn đoán người ấy<br />sẽ chọn gì?</b>
+                  <i>55</i>
+                </div>
+              </div>
+            </div>
+
+            <aside class="setup-panel" aria-labelledby="setupTitle">
+              <div class="panel-heading">
+                <span class="step-label">THIẾT LẬP BÀN CHƠI</span>
+                <h2 id="setupTitle">Tối nay mình chơi kiểu nào?</h2>
+                <p>Chọn nhanh vài mục, rồi đặt điện thoại ở giữa bàn.</p>
+              </div>
+
+              <fieldset class="form-section">
+                <legend>1. Chọn chế độ</legend>
+                <div class="mode-grid" id="modeGrid">
+                  <button type="button" class="mode-card selected" data-mode="Cặp đôi">
+                    <span class="mode-icon couple-icon">♥</span>
+                    <span><b>Cặp đôi</b><small>2 người</small></span>
+                    <i>✓</i>
+                  </button>
+                  <button type="button" class="mode-card" data-mode="Đội nhóm">
+                    <span class="mode-icon team-icon">♣</span>
+                    <span><b>Đội nhóm</b><small>3–15 người</small></span>
+                    <i>✓</i>
+                  </button>
+                  <button type="button" class="mode-card" data-mode="Cá nhân">
+                    <span class="mode-icon solo-icon">◆</span>
+                    <span><b>Cá nhân</b><small>1 người</small></span>
+                    <i>✓</i>
+                  </button>
+                  <button type="button" class="mode-card" data-mode="Hỗn hợp">
+                    <span class="mode-icon mixed-icon">✦</span>
+                    <span><b>Hỗn hợp</b><small>Mọi loại thẻ</small></span>
+                    <i>✓</i>
+                  </button>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>2. Chọn độ sâu</legend>
+                <div class="level-toggles" id="levelToggles">
+                  <label class="level-choice light-choice">
+                    <input type="checkbox" value="Nhẹ nhàng" checked />
+                    <span>☀</span><b>Nhẹ nhàng</b><i>✓</i>
+                  </label>
+                  <label class="level-choice honest-choice">
+                    <input type="checkbox" value="Chân thành" checked />
+                    <span>◐</span><b>Chân thành</b><i>✓</i>
+                  </label>
+                  <label class="level-choice deep-choice">
+                    <input type="checkbox" value="Sâu sắc" checked />
+                    <span>✦</span><b>Sâu sắc</b><i>✓</i>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section" aria-labelledby="playersLegend">
+                <div class="legend-row">
+                  <span id="playersLegend" class="pseudo-legend">3. Người chơi</span>
+                  <button type="button" id="addPlayerButton" class="text-button">+ Thêm người</button>
+                </div>
+                <div id="playerInputs" class="player-inputs"></div>
+              </fieldset>
+
+              <div class="setup-options">
+                <label>
+                  <span>Kết thúc sau</span>
+                  <select id="roundLimit">
+                    <option value="12">12 lượt · Chơi nhanh</option>
+                    <option value="18" selected>18 lượt · Vừa đủ</option>
+                    <option value="24">24 lượt · Trọn buổi</option>
+                    <option value="200">Hết bộ bài</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" class="primary-button start-button" id="startButton">
+                <span>BẮT ĐẦU CHẠM</span>
+                <b aria-hidden="true">→</b>
+              </button>
+              <button type="button" class="reset-game-button" id="resetGameButton" hidden>
+                ↻ Bắt đầu lại · xóa lịch sử đã bốc
+              </button>
+              <p class="setup-note">Không cần đăng nhập · Tự lưu trên thiết bị · Có thể bỏ qua câu nhạy cảm</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view game-view" data-view="game">
+          <div class="game-topline">
+            <button type="button" class="back-button" id="leaveGameButton">← Thiết lập</button>
+            <div class="game-progress">
+              <span id="progressLabel">Lượt 1 / 18</span>
+              <div><i id="progressBar"></i></div>
+            </div>
+            <div class="deck-remaining"><b id="remainingCount">200</b><span>lá còn lại</span></div>
+          </div>
+
+          <div class="game-layout">
+            <aside class="score-panel">
+              <div class="score-heading">
+                <span>BẢNG ĐIỂM</span>
+                <small id="directionLabel">Chiều chơi ↻</small>
+              </div>
+              <div id="scoreList" class="score-list"></div>
+              <button type="button" class="ghost-button small" id="endGameButton">Kết thúc sớm</button>
+            </aside>
+
+            <div class="game-stage">
+              <div class="turn-chip" id="turnChip">
+                <span>ĐẾN LƯỢT</span>
+                <strong id="currentPlayerName">Người chơi 1</strong>
+              </div>
+
+              <div class="draw-placeholder" id="drawPlaceholder">
+                <div class="deck-stack" aria-hidden="true">
+                  <div></div><div></div>
+                  <div class="deck-face"><span>✦</span><strong>CHẠM</strong><small>200 LÁ KẾT NỐI</small></div>
+                </div>
+                <h2>Sẵn sàng cho một khoảnh khắc thật lòng?</h2>
+                <p>Lá bài sẽ được chọn ngẫu nhiên theo chế độ và độ sâu bạn đã đặt.</p>
+                <button type="button" class="primary-button draw-button" id="drawButton">
+                  <span class="draw-icon">✦</span>
+                  <span>BỐC THẺ</span>
+                </button>
+              </div>
+
+              <article class="active-card" id="activeCard" hidden>
+                <div class="card-glow"></div>
+                <div class="card-top">
+                  <div>
+                    <span class="group-badge" id="cardGroup">TÂM SỰ</span>
+                    <span class="level-badge" id="cardLevel">NHẸ NHÀNG</span>
+                  </div>
+                  <b id="cardCode">TS001</b>
+                </div>
+                <div class="card-content">
+                  <span class="card-type" id="cardType">PHÁ BĂNG</span>
+                  <h2 id="cardTitle">Niềm vui bé xíu</h2>
+                  <p class="card-question" id="cardQuestion"></p>
+                  <div class="how-to">
+                    <span aria-hidden="true">◎</span>
+                    <div><b>CÁCH CHƠI</b><p id="cardInstructions"></p></div>
+                  </div>
+                  <div class="safety-note" id="safetyNote" hidden>
+                    <span aria-hidden="true">♡</span>
+                    <p id="safetyText"></p>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <span>◷ <b id="cardDuration">60 giây</b></span>
+                  <span>👥 <b id="cardPlayers">2 người</b></span>
+                  <span class="point-value">✦ <b id="cardPoints">+1 điểm</b></span>
+                </div>
+              </article>
+
+              <div class="timer-wrap" id="timerWrap" hidden>
+                <button type="button" class="timer" id="timerButton" aria-label="Tạm dừng bộ đếm">
+                  <span id="timerText">60</span><small>GIÂY</small>
+                </button>
+                <span id="timerHint">Bấm để tạm dừng</span>
+              </div>
+
+              <div class="card-actions" id="cardActions" hidden>
+                <button type="button" class="ghost-button" id="skipButton">Bỏ qua an toàn</button>
+                <button type="button" class="penalty-button" id="penaltyButton">Nhận phạt</button>
+                <button type="button" class="complete-button" id="completeButton">Đã hoàn thành <span>+1</span></button>
+              </div>
+            </div>
+
+            <aside class="host-panel">
+              <span class="host-label">QUẢN TRÒ NHẮC NHẸ</span>
+              <div class="host-illustration" aria-hidden="true">☻</div>
+              <p id="hostTip">Đọc to cả nội dung và cách chơi. Không thúc ép người chơi trả lời nhanh.</p>
+              <button type="button" class="text-button" data-view-link="rules">Xem hướng dẫn quản trò →</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view library-view" data-view="library">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow"><span></span> TOÀN BỘ NỘI DUNG</span>
+              <h1>Bộ bài 200 lá</h1>
+              <p>90 lá Tâm sự · 90 lá Hiểu nhau · 20 lá Đặc biệt. Không trùng nội dung.</p>
+            </div>
+            <div class="export-buttons">
+              <button type="button" class="ghost-button small" id="exportJsonButton">Tải JSON</button>
+              <button type="button" class="ghost-button small" id="exportCsvButton">Tải CSV</button>
+            </div>
+          </div>
+
+          <div class="library-toolbar">
+            <label class="search-box">
+              <span>⌕</span>
+              <input id="cardSearch" type="search" placeholder="Tìm theo mã, tên hoặc nội dung…" />
+            </label>
+            <select id="groupFilter" aria-label="Lọc nhóm thẻ">
+              <option value="">Tất cả nhóm thẻ</option>
+              <option value="Tâm sự">Tâm sự</option>
+              <option value="Hiểu nhau">Hiểu nhau</option>
+              <option value="Đặc biệt">Đặc biệt</option>
+            </select>
+            <select id="modeFilter" aria-label="Lọc chế độ">
+              <option value="">Tất cả chế độ</option>
+              <option value="Cặp đôi">Cặp đôi</option>
+              <option value="Đội nhóm">Đội nhóm</option>
+              <option value="Cá nhân">Cá nhân</option>
+              <option value="Tất cả">Tất cả</option>
+            </select>
+            <select id="levelFilter" aria-label="Lọc cấp độ">
+              <option value="">Tất cả cấp độ</option>
+              <option value="Nhẹ nhàng">Nhẹ nhàng</option>
+              <option value="Chân thành">Chân thành</option>
+              <option value="Sâu sắc">Sâu sắc</option>
+            </select>
+          </div>
+
+          <div class="library-summary"><b id="libraryCount">200</b> lá phù hợp</div>
+          <div class="card-catalog" id="cardCatalog"></div>
+        </section>
+
+        <section class="view rules-view" data-view="rules">
+          <div class="rules-hero">
+            <span class="eyebrow"><span></span> CÁCH CHƠI</span>
+            <h1>Gần nhau hơn, không gây áp lực.</h1>
+            <p>
+              CHẠM được thiết kế để một chiếc điện thoại hoặc máy tính làm quản trò,
+              còn mọi người tập trung vào nhau.
+            </p>
+          </div>
+
+          <div class="rules-grid">
+            <article class="rule-card intro-rule">
+              <span>01</span>
+              <h2>CHẠM là gì?</h2>
+              <p><b>Tên trò chơi:</b> CHẠM — Hiểu nhau qua từng lá bài.</p>
+              <p><b>Slogan:</b> Đôi khi, chỉ cần một câu hỏi đúng.</p>
+              <p>
+                Bộ game kết nối dành cho cặp đôi, nhóm bạn, đồng nghiệp, gia đình và hành
+                trình khám phá bản thân. Nội dung vui, sâu vừa đủ và luôn tôn trọng ranh giới.
+              </p>
+            </article>
+
+            <article class="rule-card">
+              <span>02</span>
+              <h2>Bắt đầu</h2>
+              <ol>
+                <li>Chọn chế độ và độ sâu.</li>
+                <li>Nhập tên 1–15 người chơi.</li>
+                <li>Chọn số lượt rồi đặt máy ở giữa bàn.</li>
+                <li>Người đầu tiên bấm “Bốc thẻ” và đọc to nội dung.</li>
+              </ol>
+            </article>
+
+            <article class="rule-card">
+              <span>03</span>
+              <h2>Mỗi lượt chơi</h2>
+              <ol>
+                <li>Làm đúng hướng dẫn trên lá trong thời gian gợi ý.</li>
+                <li>Hoàn thành: nhận số điểm ghi trên lá.</li>
+                <li>Không làm: chọn “Nhận phạt” để xem hình phạt nhẹ.</li>
+                <li>Câu nhạy cảm: được “Bỏ qua an toàn” mà không giải thích.</li>
+              </ol>
+            </article>
+
+            <article class="rule-card">
+              <span>04</span>
+              <h2>Điểm & chiến thắng</h2>
+              <p>
+                Lá Nhẹ nhàng thường được 1 điểm, Chân thành 2 điểm và Sâu sắc 3 điểm.
+                Thẻ đặc biệt có thể thay đổi điểm hoặc lượt.
+              </p>
+              <p>
+                Trò chơi kết thúc khi đủ số lượt đã chọn hoặc quản trò bấm kết thúc.
+                Người/đội nhiều điểm nhất thắng. Chế độ Cá nhân dùng điểm như mốc ghi nhận,
+                không xếp hạng.
+              </p>
+            </article>
+
+            <article class="rule-card host-rule">
+              <span>05</span>
+              <h2>Hướng dẫn quản trò</h2>
+              <ul>
+                <li>Đọc đủ câu hỏi, cách thực hiện, thời gian và điểm.</li>
+                <li>Giữ nhịp vui nhưng không thúc ép câu trả lời.</li>
+                <li>Nhắc mọi người lắng nghe, không phán xét hay cắt lời.</li>
+                <li>Cho phép bỏ qua ngay khi người chơi không thoải mái.</li>
+                <li>Dừng hoặc đổi chủ đề nếu cuộc trò chuyện trở nên căng thẳng.</li>
+              </ul>
+            </article>
+
+            <article class="rule-card">
+              <span>06</span>
+              <h2>Ba nhóm thẻ</h2>
+              <div class="legend-list">
+                <div class="legend-story"><i>“</i><p><b>Tâm sự · Cam san hô</b><small>Chia sẻ cảm xúc, trải nghiệm và quan điểm.</small></p></div>
+                <div class="legend-bond"><i>◎</i><p><b>Hiểu nhau · Xanh tím</b><small>Đoán, phối hợp, quan sát và thử độ ăn ý.</small></p></div>
+                <div class="legend-special"><i>✦</i><p><b>Đặc biệt · Vàng điện</b><small>Đổi lượt, bảo vệ và tạo bất ngờ.</small></p></div>
+              </div>
+            </article>
+
+            <article class="rule-card wide-rule">
+              <span>07</span>
+              <h2>Nguyên tắc an toàn</h2>
+              <div class="safety-grid">
+                <p>♡ Không ép kể chuyện đau buồn hoặc thông tin riêng tư.</p>
+                <p>♡ Không thử thách nguy hiểm, làm nhục hoặc tiếp xúc khi chưa đồng ý.</p>
+                <p>♡ Không dùng rượu bia, tiền bạc hoặc hình phạt gây khó xử.</p>
+                <p>♡ Mọi người có thể dừng, đổi thẻ hoặc rời cuộc chơi bất kỳ lúc nào.</p>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="primary-button rules-cta" data-view-link="setup">THIẾT LẬP BÀN CHƠI →</button>
+        </section>
+      </main>
+
+      <footer>
+        <span>CHẠM · 200 LÁ KẾT NỐI</span>
+        <span>Được tạo để gần nhau hơn — theo cách an toàn và tự nguyện.</span>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" id="penaltyModal" hidden>
+      <div class="modal penalty-modal" role="dialog" aria-modal="true" aria-labelledby="penaltyTitle">
+        <span class="modal-icon">☻</span>
+        <span class="step-label">HÌNH PHẠT NHẸ</span>
+        <h2 id="penaltyTitle">Thử thách vui thôi!</h2>
+        <p id="penaltyText"></p>
+        <button type="button" class="primary-button" id="penaltyDoneButton">ĐÃ CHỊU PHẠT · LƯỢT TIẾP →</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="resultModal" hidden>
+      <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <span class="modal-icon">✦</span>
+        <span class="step-label">BÀN CHƠI ĐÃ KHÉP LẠI</span>
+        <h2 id="resultTitle">Một buổi CHẠM thật đẹp!</h2>
+        <div id="resultList" class="result-list"></div>
+        <p id="resultMessage"></p>
+        <div class="modal-actions">
+          <button type="button" class="ghost-button" id="playMoreButton">Chơi thêm 6 lượt</button>
+          <button type="button" class="primary-button" id="newGameButton">BẮT ĐẦU LẠI · XÓA LỊCH SỬ →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./cards.js?v=6-dual-ui"></script>
+    <script src="./app.js?v=6-dual-ui"></script>
+  </body>
+</html>
